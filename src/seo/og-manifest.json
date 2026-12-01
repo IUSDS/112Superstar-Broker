@@ -1,0 +1,32 @@
+{
+  "home": {
+    "file": "home-229e3fbc.jpg",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  "yacht": {
+    "file": "yacht-095105f0.jpg",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  "itineraries": {
+    "file": "itineraries-eee5f429.jpg",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  "gallery": {
+    "file": "gallery-3915d3b2.jpg",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  "rates": {
+    "file": "rates-ddcca8b0.jpg",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  }
+}

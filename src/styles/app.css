@@ -1,0 +1,107 @@
+/*
+ * Stylesheet entry.
+ *
+ * Strategy: the handover design CSS is ported 1:1 (design.css + design-fixes.css)
+ * rather than rewritten as utilities. It is a cascade of ~550 rules where later rules
+ * deliberately override earlier ones (incl. !important), so a utility rewrite could
+ * not guarantee a pixel-identical result. Tailwind supplies the design tokens as a
+ * theme and utilities for everything built new in React (loading shells, etc.).
+ *
+ * Tailwind's Preflight reset is intentionally omitted: the design ships its own
+ * reset, and Preflight would change list, heading and form defaults it relies on.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/*
+ * Scan only React source for utility classes: not the ported design CSS (its
+ * property names would generate unused utilities), the handover folder or scripts.
+ */
+@source '../';
+@source not '../styles';
+@source not '../data';
+
+@import './fonts.css';
+@import './design.css' layer(components);
+@import './design-fixes.css' layer(components);
+
+/* Design tokens exposed to Tailwind (bg-navy, text-muted, border-line, ...). */
+@theme inline {
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-pale: var(--pale);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-shell: #dbe4eb;
+  --color-shell-dark: #1a3556;
+  --font-sans: Onest, 'Onest Fallback', Arial, sans-serif;
+
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-shell-in: shell-in 0.3s ease 0.15s both;
+
+  /* Loading shells wait 150 ms before appearing, so fast loads never flash one. */
+  @keyframes shell-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer components {
+  /* Same family as the design, plus the metric-matched fallback (see fonts.css). */
+  body {
+    font-family: Onest, 'Onest Fallback', Arial, sans-serif;
+  }
+
+  /*
+   * Image loading shells. <Picture> marks an image data-state="loading" only once
+   * React has hydrated and the file is still downloading, so server-rendered and
+   * no-JS pages always show images normally. While loading, the photo frame keeps
+   * its design placeholder colour with a light shimmer; the image then fades in.
+   */
+  :is(.photo, .grid-photo):has(img[data-state='loading']) {
+    isolation: isolate;
+  }
+  :is(.photo, .grid-photo):has(img[data-state='loading'])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.55) 50%, transparent 75%);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  img[data-state='loading'] {
+    opacity: 0;
+  }
+  img[data-state='loaded'] {
+    animation: image-in 0.6s ease both;
+  }
+  @keyframes image-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /*
+   * WCAG 2.2 AA (the site's stated target): the design's muted grey #627086 reads
+   * 4.37:1 on the pale panels (AA needs 4.5:1). Inside pale panels only, it is
+   * darkened 4% to #5e6c81 (4.65:1), visually indistinguishable. Text on white
+   * keeps the original colour (5.02:1).
+   */
+  :is([style*='var(--pale)'], .spec-strip, .dining, .broker-form, .built, .offer-note, .brokers-note, .partnership-close) {
+    --muted: #5e6c81;
+  }
+
+  /*
+   * Per-template difference preserved from the handover: the legal templates
+   * predate the Nov 2026 "wordmark second line" brief.
+   */
+  body[data-page='legal'] .brand small {
+    display: none;
+  }
+}

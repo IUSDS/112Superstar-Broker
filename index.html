@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12294b" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--app-head-->
+    <script>
+      // Scroll-reveal motion is enabled before first paint (no flash of content),
+      // only when supported and the visitor allows motion. If the app fails to load
+      // within 5 s, the class is removed so content can never stay hidden.
+      (function (h) {
+        try {
+          if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            h.classList.add('motion')
+            setTimeout(function () { if (!window.__ssHydrated) h.classList.remove('motion') }, 5000)
+          }
+        } catch (e) {}
+      })(document.documentElement)
+    </script>
+  </head>
+  <body class="broker inner-page" data-page="broker">
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

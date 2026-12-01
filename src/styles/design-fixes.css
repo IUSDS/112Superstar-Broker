@@ -1,0 +1,86 @@
+/*
+ * Ported 1:1 from broker-fixes.css (loaded after the design stylesheet).
+ */
+[hidden]{display:none!important}
+.film-control{position:absolute;z-index:4;right:5%;top:115px;padding:10px 18px;border:1px solid #ffffff99;border-radius:4px;background:#12294bd9;color:white;cursor:pointer}
+.navlinks,.footer-links,.footer-top,.form-grid>*{min-width:0}
+.footer a,.footer span{overflow-wrap:anywhere}
+table{max-width:100%}
+@media(max-width:600px){.footer-links{flex-wrap:wrap;gap:24px}
+.nav .brand{font-size:18px;white-space:normal}
+.nav{gap:12px}
+.section-head{gap:24px}
+.button{max-width:100%}
+.form-grid{grid-template-columns:minmax(0,1fr)}
+.full{grid-column:1}
+.dialog-inner{padding:40px 20px 24px}
+.spec-table td,.spec-table th{overflow-wrap:anywhere;padding:10px 6px}
+.footer-top{flex-wrap:wrap}
+.film-control{top:92px}
+}
+.responsive-photo{display:contents}
+.missing-photo{display:grid;place-items:center;width:100%;height:100%;min-height:220px;padding:25px;text-align:center;background:#eaf0f6;color:#12294b;font-size:14px;line-height:1.6}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.resource-card{padding:25px;border:1px solid #d5dee8;border-radius:10px;min-width:0}
+.resource-card h3{font-size:25px;margin-bottom:14px}
+.resource-card p{font-size:14px;color:#627086}
+.resource-card .textlink{margin-top:16px}
+@media(max-width:760px){.resource-grid{grid-template-columns:1fr}
+}
+/* Room views retain their original proportions and are never zoom-cropped. */
+body[data-page="gallery"] .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+body[data-page="gallery"] .grid-photo{height:auto;min-width:0;width:100%;border:1px solid #d5dee8;background:#f4f7fa;text-align:left;align-self:start}
+body[data-page="gallery"] .grid-photo img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;transform:none!important}
+.gallery-caption{display:block;padding:14px 16px;font-size:14px;line-height:1.5;color:#12294b;background:white}
+.room-filters{flex-wrap:wrap}
+.lightbox img{width:100%;height:auto;max-height:78svh;object-fit:contain}
+.photo-credit{font-size:12px;line-height:1.5;color:#627086;padding:12px 0}
+@media(max-width:1000px){body[data-page="gallery"] .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){body[data-page="gallery"] .photo-grid{grid-template-columns:minmax(0,1fr)}
+}
+body[data-page="gallery"] .gallery-filter-row{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+body[data-page="gallery"] .filters{display:flex;flex-wrap:wrap;max-width:100%;border-radius:16px}
+body[data-page="gallery"] #photo-count{margin:0 0 12px}
+.feature-icon{display:block;width:34px;height:34px;margin:0 0 20px;color:#9fc9e9;flex:none}
+.destination-photo{display:block;width:100%;height:100%;overflow:hidden}
+.destination-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+.broker-cards .destination-photo img{object-position:center 52%}
+/* Shared rhythm and alignment pass. */
+.broker .hero.subhero{height:min(78svh,760px);min-height:600px;max-height:760px}
+.broker .section{padding-block:clamp(72px,7vw,104px)}
+.broker .section-head{align-items:start;gap:clamp(24px,4vw,56px)}
+.broker .section-head>*{min-width:0}
+.broker .section-head>p{margin-top:8px}
+.broker .hero-bottom>*{min-width:0}
+.broker .hero-actions{flex-shrink:0}
+.broker .broker-cards,.broker .destination-grid,.broker .day-grid,.broker .season-grid{align-items:start}
+.broker .broker-cards>*{min-width:0}
+.broker .footer-top>*{min-width:0}
+.broker .form-grid input,.broker .form-grid select,.broker .form-grid textarea{max-width:100%;min-width:0}
+@media(max-width:900px){.broker .section-head{flex-direction:column;align-items:flex-start}
+.broker .section-head>p{max-width:660px;margin-top:0}
+.broker .hero-bottom{align-items:flex-start}
+.broker .navlinks{gap:16px}
+}
+@media(max-width:760px){.broker .hero.subhero{height:min(82svh,720px);min-height:610px;max-height:none}
+.broker .section{padding:68px 6%}
+.broker .hero-content{left:6%;right:6%;bottom:46px}
+.broker .hero-bottom{gap:18px}
+.broker .hero-bottom p{font-size:15px}
+.broker .hero-actions{width:100%}
+.broker .hero-actions .button{max-width:100%}
+.broker .footer-top,.broker .footer-bottom{gap:24px}
+.broker .footer-bottom{flex-wrap:wrap}
+}
+@media(max-width:375px){.broker .hero.subhero{min-height:640px}
+.broker .hero h1{font-size:clamp(38px,11vw,46px)}
+.broker .section{padding-inline:5%}
+.broker .button{gap:14px;padding-inline:16px}
+.broker .brand{letter-spacing:.08em}
+}
+/* Gallery groups and faithful king-layout photos. */
+body[data-page="gallery"] .filter-heading{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#627086;margin-top:12px}
+body[data-page="gallery"] .king-layout img{filter:brightness(1.13) contrast(1.03)}
+body[data-page="gallery"] .king-layout:hover img{filter:brightness(1.13) contrast(1.03)}
+body[data-page="gallery"] .lightbox.king-layout img{filter:brightness(1.13) contrast(1.03)}

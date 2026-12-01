@@ -1,0 +1,303 @@
+{
+  "destination-boca-grande-lighthouse": {
+    "width": 1800,
+    "height": 1234,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "destination-st-petersburg-marina": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      800,
+      1200,
+      1280
+    ]
+  },
+  "destination-tampa": {
+    "width": 1800,
+    "height": 1093,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-1": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-2": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-4": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-6": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-25": {
+    "width": 1800,
+    "height": 1202,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-39": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-42": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-43": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-official-44": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "superstar-img-0990": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-0992": {
+    "width": 971,
+    "height": 647,
+    "widths": [
+      800,
+      971
+    ]
+  },
+  "superstar-img-1001": {
+    "width": 971,
+    "height": 647,
+    "widths": [
+      800,
+      971
+    ]
+  },
+  "superstar-img-1008": {
+    "width": 970,
+    "height": 647,
+    "widths": [
+      800,
+      970
+    ]
+  },
+  "superstar-img-1018": {
+    "width": 972,
+    "height": 648,
+    "widths": [
+      800,
+      972
+    ]
+  },
+  "superstar-img-1023": {
+    "width": 968,
+    "height": 645,
+    "widths": [
+      800,
+      968
+    ]
+  },
+  "superstar-img-1027": {
+    "width": 972,
+    "height": 648,
+    "widths": [
+      800,
+      972
+    ]
+  },
+  "superstar-img-1028": {
+    "width": 971,
+    "height": 647,
+    "widths": [
+      800,
+      971
+    ]
+  },
+  "superstar-img-1030": {
+    "width": 971,
+    "height": 647,
+    "widths": [
+      800,
+      971
+    ]
+  },
+  "superstar-img-1032": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-1033": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-1036": {
+    "width": 965,
+    "height": 643,
+    "widths": [
+      800,
+      965
+    ]
+  },
+  "superstar-img-1037": {
+    "width": 966,
+    "height": 644,
+    "widths": [
+      800,
+      966
+    ]
+  },
+  "superstar-img-1038": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-1039": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-1040": {
+    "width": 970,
+    "height": 647,
+    "widths": [
+      800,
+      970
+    ]
+  },
+  "superstar-img-1041": {
+    "width": 972,
+    "height": 648,
+    "widths": [
+      800,
+      972
+    ]
+  },
+  "superstar-img-1042": {
+    "width": 969,
+    "height": 646,
+    "widths": [
+      800,
+      969
+    ]
+  },
+  "superstar-img-1043": {
+    "width": 973,
+    "height": 649,
+    "widths": [
+      800,
+      973
+    ]
+  },
+  "superstar-img-1044": {
+    "width": 963,
+    "height": 642,
+    "widths": [
+      800,
+      963
+    ]
+  },
+  "superstar-img-1045": {
+    "width": 971,
+    "height": 647,
+    "widths": [
+      800,
+      971
+    ]
+  },
+  "superstar-img-1046": {
+    "width": 968,
+    "height": 645,
+    "widths": [
+      800,
+      968
+    ]
+  },
+  "superstar-img-3109": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      800,
+      1200,
+      1800
+    ]
+  },
+  "yacht-f117c2d954f6": {
+    "width": 1200,
+    "height": 675,
+    "widths": [
+      800,
+      1200
+    ]
+  }
+}
