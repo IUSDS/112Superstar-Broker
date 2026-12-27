@@ -29,15 +29,16 @@ export const SITE_CONFIG = {
   rate4d: '$42,500 + expenses',
   rate3d: '$33,500 + expenses',
   rate2d: '$23,500 + expenses',
+  rateHolidayWeek: '$69,000 + expenses', // Sep 2–8, 2027 only (season calendar).
   weeklyShort: '$65,000',
   weeklyRate: '$65,000 per 7 days / 6 nights, plus expenses',
   footerDisclaimer:
     'Rates and itineraries subject to availability, contract, conditions and captain approval. Fuel, provisions and agreed expenses additional unless stated otherwise.',
   expenseNote:
     'Fuel, food and beverages, outside dockage, requested ground transportation, tickets, restaurant charges, special provisioning, repositioning/delivery where applicable, gratuity and any applicable governmental charges are additional unless a proposal specifically states otherwise. Chef service means chef labor; it does not mean that food is included.',
-  exumasWindow: 'June 15 – July 27, 2027',
-  newEnglandWindow: 'August 15 – September 8, 2027',
-  lastUpdated: '2026-11-25',
+  exumasWindow: 'June 13 – July 27, 2027',
+  newEnglandWindow: 'August 4 – September 8, 2027',
+  lastUpdated: '2026-12-27',
 
   // Hero film for the overview page. Export the film as MP4 (H.264, 1920x1080,
   // muted, < 15 MB), place it in public/videos/ and set the path here, e.g.
