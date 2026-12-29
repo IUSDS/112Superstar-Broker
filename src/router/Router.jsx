@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { swapCallRailNumbers } from '../lib/analytics.js'
 import { RouterContext, useLocation } from './context.js'
 import { toLocation, withBase } from './location.js'
 
@@ -60,6 +61,8 @@ export function ScrollToLocation() {
   const location = useLocation()
   useLayoutEffect(() => {
     if (location.action === 'load') return // the browser handles the first load
+    // Page content has committed after client navigation; re-swap visible numbers.
+    swapCallRailNumbers()
     if (location.action === 'hash') {
       const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
       target?.scrollIntoView()
