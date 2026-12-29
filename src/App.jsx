@@ -5,7 +5,7 @@ import { PageShell } from './components/shell/PageShell.jsx'
 import { ChromeContext } from './components/ui/chrome.js'
 import { ContactProvider } from './features/contact/ContactProvider.jsx'
 import { StickyCallCta } from './features/contact/StickyCallCta.jsx'
-import { pushEvent } from './lib/analytics.js'
+import { pushEvent, swapCallRailNumbers, trackPageView } from './lib/analytics.js'
 import { useLocation } from './router/context.js'
 import { Router, ScrollToLocation } from './router/Router.jsx'
 import { matchRoute, PAGES } from './routes.js'
@@ -25,12 +25,17 @@ function Site() {
   const Page = PAGES[route.name]
   const firstRender = useRef(true)
 
-  // Keep <head>, <body data-page> and the page-view event in step with the route.
+  // Keep <head>, <body data-page> and analytics in step with the route.
   useEffect(() => {
     document.body.dataset.page = route.dataPage
     applyHead(buildHead(route), { isNavigation: !firstRender.current })
-    firstRender.current = false
+    // gtag('config') already sent page_view for the first load.
+    if (firstRender.current) firstRender.current = false
+    else trackPageView()
     pushEvent('view_broker_resource', { asset_name: document.title })
+    // Header/footer numbers remount with the route; page body may still be loading.
+    const frame = requestAnimationFrame(() => swapCallRailNumbers())
+    return () => cancelAnimationFrame(frame)
   }, [route])
 
   return (

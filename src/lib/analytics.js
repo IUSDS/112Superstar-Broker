@@ -1,17 +1,49 @@
 /**
- * Analytics (handover §22): events are pushed to window.dataLayer; Google Tag
- * Manager maps them to GA4 once SITE_CONFIG.gtmId is set. GTM is loaded after the
+ * Analytics: custom events go to window.dataLayer (GTM, once SITE_CONFIG.gtmId
+ * is set) and, when gtag is present, to GA4 as well. GTM is loaded after the
  * page is idle so it never competes with the first render.
+ *
+ * gtag itself is installed in index.html. The first page_view comes from
+ * gtag('config'); later client-side navigations call trackPageView().
  */
+
+function sendGtagEvent(event, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', event, params)
+  }
+}
+
 export function pushEvent(event, params = {}) {
   window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({ event, page: window.location.pathname, ...params })
+  const payload = { event, page: window.location.pathname, ...params }
+  window.dataLayer.push(payload)
+  sendGtagEvent(event, { page: payload.page, ...params })
 }
 
 /** Raw push without the page field (used for the lead events, as in the handover). */
 export function pushRaw(payload) {
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(payload)
+}
+
+/** GA4 page_view for a client-side route change (config already counted first load). */
+export function trackPageView() {
+  sendGtagEvent('page_view', {
+    page_title: document.title,
+    page_location: window.location.href,
+    page_path: `${window.location.pathname}${window.location.search}`,
+  })
+}
+
+/**
+ * Re-run CallRail number swap after client-side navigation. Numbers are in the
+ * markup as plain text / tel: links; swap.js also watches DOM mutations, but
+ * CallTrk.swap() covers React remounts if the observer misses a paint.
+ */
+export function swapCallRailNumbers() {
+  if (window.CallTrk && typeof window.CallTrk.swap === 'function') {
+    window.CallTrk.swap()
+  }
 }
 
 export function initAnalytics(gtmId) {
