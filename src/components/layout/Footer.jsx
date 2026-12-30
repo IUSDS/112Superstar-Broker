@@ -46,9 +46,6 @@ export function Footer() {
         <span>
           © 2026 <span>{SITE_CONFIG.footerName}</span>
         </span>
-        <span>
-          Website &amp; marketing by <a href="https://iusdigitalsolutions.com">IUS Digital Solutions</a>
-        </span>
       </div>
     </footer>
   )

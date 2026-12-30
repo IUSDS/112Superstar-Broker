@@ -6,7 +6,7 @@
  * Per page it also:
  *  - injects the route's <title>, meta description, canonical, Open Graph, JSON-LD
  *  - inlines the stylesheet (removes the only render-blocking request)
- *  - checks every image's alt text, that no forms remain, and share images exist
+ *  - checks every image's alt text, the inquiry form on home/rates, and share images exist
  *  - preloads the Onest font and the page's own JS chunk
  * Finally it writes 404.html, sitemap.xml and robots.txt, and removes the SSR bundle.
  */
@@ -64,7 +64,17 @@ async function audit(route, html, headData) {
   const imgs = html.match(/<img\b/g)?.length ?? 0
   const alts = html.match(/<img\b[^>]*?\balt="/g)?.length ?? 0
   if (imgs !== alts) errors.push(`${where}: ${imgs - alts} image(s) without alt text`)
-  if (/<form\b/.test(html)) errors.push(`${where}: contains a <form> (the site has no backend; CTAs must call)`)
+  const hasForm = /<form\b/.test(html)
+  if ((route.path === '/' || route.path === '/rates') && !hasForm) {
+    errors.push(`${where}: missing the inquiry form`)
+  }
+  if (route.path !== '/' && route.path !== '/rates' && hasForm) {
+    errors.push(`${where}: contains a <form> outside the overview and rates pages`)
+  }
+  if (html.includes('/downloads/superstar-specification-sheet.pdf')) {
+    errors.push(`${where}: links to the unpublished specification sheet PDF`)
+  }
+  if (/iusdigital/i.test(html)) errors.push(`${where}: still mentions IUS`)
   if (/href="[^"]*#(inquiry|broker-inquiry)"/.test(html)) errors.push(`${where}: a CTA still links to the old inquiry form`)
   if (!headData.image.alt.startsWith(ALT_PREFIX)) errors.push(`${where}: share image alt must follow the alt-text format`)
   const ogFile = path.join(DIST, new URL(headData.image.url).pathname)
@@ -120,4 +130,4 @@ if (errors.length) {
   for (const error of errors) console.error(`  ✗ ${error}`)
   throw new Error(`Prerender checks failed (${errors.length}).`)
 }
-console.log('  ✓ SEO & CTA checks passed: image alt format, no forms, share images, title/description lengths')
+console.log('  ✓ SEO & CTA checks passed: image alt format, inquiry form, share images, title/description lengths')

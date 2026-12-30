@@ -1,11 +1,15 @@
 /**
- * Analytics: custom events go to window.dataLayer (GTM, once SITE_CONFIG.gtmId
- * is set) and, when gtag is present, to GA4 as well. GTM is loaded after the
- * page is idle so it never competes with the first render.
+ * Analytics: custom events go to window.dataLayer and, when gtag is present,
+ * to GA4 and Google Ads. Meta events go through trackMeta() when fbq is loaded.
  *
- * gtag itself is installed in index.html. The first page_view comes from
- * gtag('config'); later client-side navigations call trackPageView().
+ * gtag and the Meta pixel are installed in index.html. The first page_view
+ * comes from gtag('config'); later client-side navigations call trackPageView().
+ * The first Meta PageView comes from the base pixel; later navigations call
+ * trackMeta('PageView').
  */
+
+const ADS_CALL = 'AW-18658235361/hZEeCO-tjdgdEOGn-MBF'
+const ADS_LEAD = 'AW-18658235361/Z_qTCJyojdgdEOGn-MBF'
 
 function sendGtagEvent(event, params = {}) {
   if (typeof window.gtag === 'function') {
@@ -35,6 +39,37 @@ export function trackPageView() {
   })
 }
 
+/** Meta standard event. No-ops until the pixel script has defined window.fbq. */
+export function trackMeta(event, params) {
+  if (typeof window.fbq === 'function') {
+    if (params) window.fbq('track', event, params)
+    else window.fbq('track', event)
+  }
+}
+
+function sendAdsConversion(sendTo) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', { send_to: sendTo })
+  }
+}
+
+function placementOf(link) {
+  return link.closest('footer') ? 'footer' : link.closest('.nav') ? 'header' : 'body'
+}
+
+/**
+ * Lead conversion after the API confirms a real send. Call once per successful
+ * submit; the thank-you state replaces the form so a second fire cannot happen.
+ */
+export function trackLead(params = {}) {
+  pushEvent('generate_lead', {
+    form_name: 'superstar_inquiry',
+    ...params,
+  })
+  sendAdsConversion(ADS_LEAD)
+  trackMeta('Lead')
+}
+
 /**
  * Re-run CallRail number swap after client-side navigation. Numbers are in the
  * markup as plain text / tel: links; swap.js also watches DOM mutations, but
@@ -49,20 +84,24 @@ export function swapCallRailNumbers() {
 export function initAnalytics(gtmId) {
   window.dataLayer = window.dataLayer || []
 
-  // One delegated listener covers every call and download link, including ones
-  // rendered later by client-side navigation.
+  // One delegated listener covers every call, email and download link, including
+  // ones rendered later by client-side navigation.
   document.addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href]')
     if (!link) return
-    const href = link.getAttribute('href')
+    const href = link.getAttribute('href') || ''
     if (href.startsWith('tel:')) {
       // Every inquiry CTA dials the charter line, so this is the site's conversion event.
-      const placement = link.closest('footer') ? 'footer' : link.closest('.nav') ? 'header' : 'body'
-      pushEvent('click_call', {
-        placement,
-        cta: link.dataset.cta ?? 'inline-number',
-        link_text: link.textContent.trim(),
-      })
+      const placement = placementOf(link)
+      const cta = link.dataset.cta ?? 'inline-number'
+      const link_text = link.textContent.trim()
+      pushEvent('click_call', { placement, cta, link_text })
+      pushEvent('click_to_call', { placement, cta, link_text })
+      sendAdsConversion(ADS_CALL)
+      trackMeta('Contact')
+    } else if (href.startsWith('mailto:')) {
+      pushEvent('email_click', { placement: placementOf(link), link_url: href })
+      trackMeta('Contact')
     } else if (link.hasAttribute('download') || /\.pdf(?:$|[?#])/i.test(href)) {
       pushEvent('file_download', { filename: href, audience: 'broker' })
     }

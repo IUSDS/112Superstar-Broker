@@ -3,8 +3,8 @@
  * expense notes and season windows. Ported from the handover's site-config.js.
  * Edit values here; every page renders from them.
  *
- * The site has no backend and no forms: every inquiry call-to-action dials
- * phoneTel (see src/components/ui/CallLink.jsx).
+ * Inquiry CTAs still dial phoneTel (see src/components/ui/CallLink.jsx). The
+ * overview and rates pages also post the inquiry form to /api/lead.
  */
 export const SITE_CONFIG = {
   phoneDisplay: '941-202-5093',
@@ -20,8 +20,6 @@ export const SITE_CONFIG = {
   disembarkTime: 'time to be confirmed', // TODO: standard disembarkation time
   relocationNote:
     'Prices shown for Sarasota departures. Departures from St. Petersburg, Tampa or Boca Grande carry a relocation fee — quoted on request.',
-  specSheetStatus: 'Placeholder — file to be supplied by Brian.',
-  specSheetUrl: '/downloads/superstar-specification-sheet.pdf',
   rate8d: '$69,990 + expenses', // Proposed 8-day rate; confirm before final booking proposal.
   rate7d: '$65,000 + expenses',
   rate6d: '$58,000 + expenses',

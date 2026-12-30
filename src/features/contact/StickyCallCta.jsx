@@ -4,7 +4,7 @@ import { useContactSection } from './context.js'
 
 /**
  * Mobile-only floating call button (shown ≤760px by the design CSS). Steps aside
- * while the page's "Contact us now" section is on screen, which has its own.
+ * while the page's inquiry section is on screen, which has its own call link.
  */
 export function StickyCallCta() {
   const { section } = useContactSection()

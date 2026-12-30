@@ -8,8 +8,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- Google tag (gtag.js) — GA4 G-YN4KNN3GFD. Page views after the first
-         load are sent from the client router (this is an SPA). -->
+    <!-- Google tag (gtag.js) — GA4 G-YN4KNN3GFD and Google Ads AW-18658235361.
+         Page views after the first load are sent from the client router (this is an SPA). -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YN4KNN3GFD"></script>
     <script>
       window.dataLayer = window.dataLayer || []
@@ -18,7 +18,30 @@
       }
       gtag('js', new Date())
       gtag('config', 'G-YN4KNN3GFD')
+      gtag('config', 'AW-18658235361')
     </script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        }
+        if (!f._fbq) f._fbq = n
+        n.push = n
+        n.loaded = !0
+        n.version = '2.0'
+        n.queue = []
+        t = b.createElement(e)
+        t.async = !0
+        t.src = v
+        s = b.getElementsByTagName(e)[0]
+        s.parentNode.insertBefore(t, s)
+      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
+      fbq('init', '940193579120288')
+      fbq('track', 'PageView')
+    </script>
+    <!-- End Meta Pixel Code -->
     <!--app-head-->
     <script>
       // Scroll-reveal motion is enabled before first paint (no flash of content),
@@ -35,6 +58,14 @@
     </script>
   </head>
   <body class="broker inner-page" data-page="broker">
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=940193579120288&ev=PageView&noscript=1"
+        alt=""
+    /></noscript>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
     <script async src="//cdn.callrail.com/companies/457148018/b89eeaf24b56f23cbab3/12/swap.js"></script>
