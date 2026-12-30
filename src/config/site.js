@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
   rate4d: '$43,299',
   rate3d: '$32,499',
   rate2d: '$21,699',
-  rateHolidayWeek: '$69,000 + expenses',
+  rateHolidayWeek: '$69,000',
   weeklyShort: '$64,999',
   weeklyRate: '$64,999 per 7 days / 6 nights',
   pricingNote:
