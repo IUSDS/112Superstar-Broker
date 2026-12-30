@@ -1,7 +1,6 @@
 import { SITE_CONFIG } from '../../config/site.js'
 
 const RATES = [
-  ['8 days / 7 nights', 'rate8d'],
   ['7 days / 6 nights', 'rate7d'],
   ['6 days / 5 nights', 'rate6d'],
   ['5 days / 4 nights', 'rate5d'],
@@ -28,21 +27,14 @@ export function RatesTermsSection() {
             {RATES.map(([duration, key]) => (
               <tr key={key}>
                 <th scope="row">{duration}</th>
-                {key === 'rate8d' ? (
-                  <td>
-                    <span>{SITE_CONFIG.rate8d}</span> <small>(proposed; subject to confirmation)</small>
-                  </td>
-                ) : (
-                  <td>{SITE_CONFIG[key]}</td>
-                )}
+                <td>{SITE_CONFIG[key]}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p>
-        <span>{SITE_CONFIG.pricingNote}</span> The eight-day yacht fee is proposed and subject to confirmation in the
-        charter proposal.
+        <span>{SITE_CONFIG.pricingNote}</span>
       </p>
     </section>
   )

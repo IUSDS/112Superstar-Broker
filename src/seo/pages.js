@@ -84,24 +84,24 @@ export const PAGE_SEO = {
     },
   },
   rates: {
-    title: 'Yacht Charter Rates, 2 to 8 Days | M/Y Superstar',
+    title: 'Yacht Charter Rates, 2 to 7 Days | M/Y Superstar',
     description: `M/Y Superstar charter rates: ${price(rate2d)} for 2 days to ${price(rate7d)} for 7 days, yacht and staff included. Summer 2027 Exumas and New England weeks.`,
     share: {
-      title: 'M/Y Superstar Charter Rates — Two to Eight Days',
+      title: 'M/Y Superstar Charter Rates — Two to Seven Days',
       description: `Whole-charter pricing from ${price(rate2d)} (2 days) to ${price(rate7d)} (7 days), yacht and staff included. Summer 2027 Exumas and New England weeks.`,
       card: {
         image: 'superstar-img-3109',
         focus: 'center 55%',
         eyebrow: 'Charter rates',
-        headline: ['Charter rates,', 'two to eight days.'],
+        headline: ['Charter rates,', 'two to seven days.'],
       },
-      alt: 'Sunset dining on the aft deck, with the headline “Charter rates, two to eight days.”',
+      alt: 'Sunset dining on the aft deck, with the headline “Charter rates, two to seven days.”',
     },
   },
   terms: {
     title: 'Charter Terms & Yacht Fees | M/Y Superstar',
     description:
-      'M/Y Superstar charter terms: yacht fees for 2 to 8 days, cleaning fee, APA, deposit, availability and captain approval. Final terms are set by contract.',
+      'M/Y Superstar charter terms: yacht fees for 2 to 7 days, cleaning fee, APA, deposit, availability and captain approval. Final terms are set by contract.',
   },
   accessibility: {
     title: 'Accessibility Statement | M/Y Superstar',

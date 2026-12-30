@@ -19,7 +19,6 @@ export const SITE_CONFIG = {
   boardingTime: 'time to be confirmed',
   disembarkTime: 'time to be confirmed',
   relocationNote: 'Sarasota based with relocation options for multiple gulf coast pick ups.',
-  rate8d: '$69,990 + expenses',
   rate7d: '$64,999',
   rate6d: '$61,699',
   rate5d: '$54,199',
