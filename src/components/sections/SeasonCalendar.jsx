@@ -10,7 +10,7 @@ const SEASONS = [
     weeks: [
       ['Week 1', 'Jun 13–21, 2027 · Not Available'],
       ['Week 2', 'Jun 24–30, 2027'],
-      ['Week 3', 'Jul 3–9, 2027 · Not Available'],
+      ['Week 3', 'Jul 3–9, 2027 · Available'],
       ['Week 4', 'Jul 12–18, 2027'],
       ['Week 5', 'Jul 21–27, 2027'],
     ],
