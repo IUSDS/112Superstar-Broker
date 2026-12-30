@@ -112,7 +112,7 @@ export default function HomePage() {
       <section className="spec-strip" aria-label="Lead facts">
         <div>
           <strong>{SITE_CONFIG.weeklyShort}</strong>
-          <span>per week + expenses</span>
+          <span>per week</span>
         </div>
         <div>
           <strong>8</strong>
@@ -193,9 +193,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className="fact-note">
-          Each multi-day price is for the entire charter, not per day, and includes the yacht and full crew. Actual fuel,
-          repositioning when applicable, dockage away from the home marina, provisions, gratuity and optional services are
-          additional.
+          Each multi-day price is for the entire charter, not per day. <span>{SITE_CONFIG.pricingNote}</span>
         </p>
         <div className="inline-actions" style={{ marginTop: 28 }}>
           <Link className="button" to="/itineraries">
@@ -237,7 +235,7 @@ export default function HomePage() {
             </p>
           </Reveal>
           <Reveal as="article">
-            <h3>Expenses</h3>
+            <h3>APA and deposit</h3>
             <p>{SITE_CONFIG.expenseNote}</p>
           </Reveal>
           <Reveal as="article">
@@ -268,7 +266,7 @@ export default function HomePage() {
           <p>
             Primary professional charter-market rate. Up to eight overnight guests in four en-suite staterooms with a
             four-person crew including chef labor. Same base fee for the Gulf Coast loop (St. Petersburg, Tampa, Boca Grande)
-            or the southbound coastal run; expenses vary with route, fuel, provisioning and dockage. Boarding{' '}
+            or the southbound coastal run. Boarding{' '}
             <span>{SITE_CONFIG.boardingTime}</span>; disembarkation <span>{SITE_CONFIG.disembarkTime}</span>.
           </p>
         </div>
@@ -311,8 +309,7 @@ export default function HomePage() {
               <span>{SITE_CONFIG.rate7d}</span> (7 days / 6 nights).
             </li>
             <li>
-              Yacht and full crew included; fuel, repositioning, outside dockage, provisions, gratuity and optional services
-              additional.
+              <span>{SITE_CONFIG.pricingNote}</span>
             </li>
             <li>
               Charters under five days: call Brian, <a href={`tel:${SITE_CONFIG.phoneTel}`}>{SITE_CONFIG.phoneDisplay}</a>.

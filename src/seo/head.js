@@ -114,7 +114,7 @@ function serviceSchema(url, image) {
     name,
     price: amount(rate),
     priceCurrency: 'USD',
-    description: 'Yacht fee only. Fuel, provisions and agreed expenses additional unless the proposal states otherwise.',
+    description: 'Charter price covers the yacht and staff, plus a $200 cleaning fee and an APA of up to 30% of the charter price. A 30% deposit holds the dates.',
     availability: 'https://schema.org/InStock',
   })
   return {
