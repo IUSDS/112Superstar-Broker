@@ -11,7 +11,6 @@ import { ContactSection } from '../features/contact/ContactSection.jsx'
 const CARD_COPY = 'Yacht and staff included. Sarasota based with relocation options for multiple gulf coast pick ups.'
 
 const PACKAGES = [
-  { title: '8 Days / 7 Nights', rate: 'rate8d', note: 'proposed yacht fee · Sarasota departure', image: 'superstar-official-43', alt: 'Exterior profile at sunset' },
   { title: '7 Days / 6 Nights', rate: 'rate7d', note: 'whole charter · Sarasota departure', image: 'superstar-official-43', alt: 'Exterior profile at sunset' },
   { title: '6 Days / 5 Nights', rate: 'rate6d', note: 'whole charter · Sarasota departure', image: 'superstar-img-1001', alt: 'Six-person hot tub on the flybridge' },
   { title: '5 Days / 4 Nights', rate: 'rate5d', note: 'whole charter · Sarasota departure', image: 'superstar-official-42', alt: 'Bow and foredeck sunpads from above' },
@@ -36,7 +35,7 @@ export default function RatesPage() {
           <>
             Charter rates,
             <br />
-            two to eight days.
+            two to seven days.
           </>
         }
         lead="Whole-charter pricing for multi-day Gulf Coast escapes and planned Summer 2027 weeks. Yacht and staff included."
@@ -77,8 +76,7 @@ export default function RatesPage() {
           ))}
         </div>
         <p className="fact-note">
-          The eight-day rate of $69,990 is proposed and subject to confirmation. Each multi-day price is for the entire
-          charter, not per day. <span>{SITE_CONFIG.pricingNote}</span>
+          Each multi-day price is for the entire charter, not per day. <span>{SITE_CONFIG.pricingNote}</span>
         </p>
         <p className="fact-note">{SITE_CONFIG.expenseNote}</p>
       </section>

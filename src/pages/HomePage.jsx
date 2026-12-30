@@ -296,13 +296,13 @@ export default function HomePage() {
           <h2>
             Multi-day escapes,
             <br />
-            two to eight days.
+            two to seven days.
           </h2>
           <p>
             A multi-day escape gives the party continuous private use of the yacht, an evening at the destination, a night
             in their own stateroom, breakfast aboard and another day to enjoy the journey.
           </p>
-          <h4 aria-level={3}>Pricing, two to eight days</h4>
+          <h4 aria-level={3}>Pricing, two to seven days</h4>
           <ul className="highlight-list">
             <li>
               Whole-charter prices from <span>{SITE_CONFIG.rate2d}</span> (2 days / 1 night) to{' '}
