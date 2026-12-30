@@ -10,8 +10,8 @@ export default function TermsPage() {
         <a href={`mailto:${SITE_CONFIG.operatorEmail}`}>{SITE_CONFIG.operatorEmail}</a>.
       </p>
       <p>
-        Rates and itineraries subject to availability, contract, conditions and captain approval. Fuel, provisions and
-        agreed expenses additional unless stated otherwise. Tax treatment is handled in the proposal/contract.
+        Rates and itineraries subject to availability, contract, conditions and captain approval.{' '}
+        <span>{SITE_CONFIG.pricingNote}</span> Tax treatment is handled in the proposal/contract.
       </p>
       <PlaceholderNote />
     </LegalLayout>

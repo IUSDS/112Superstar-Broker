@@ -16,35 +16,29 @@ export const SITE_CONFIG = {
   centralAgentNote: 'Request current availability from the charter team. We reply within 24 hours.',
   contactName: 'Brian Crotty',
   homeBase: 'Sarasota, Florida',
-  boardingTime: 'time to be confirmed', // TODO: standard boarding time
-  disembarkTime: 'time to be confirmed', // TODO: standard disembarkation time
-  relocationNote:
-    'Prices shown for Sarasota departures. Departures from St. Petersburg, Tampa or Boca Grande carry a relocation fee — quoted on request.',
-  rate8d: '$69,990 + expenses', // Proposed 8-day rate; confirm before final booking proposal.
-  rate7d: '$65,000 + expenses',
-  rate6d: '$58,000 + expenses',
-  rate5d: '$50,500 + expenses',
-  rate4d: '$42,500 + expenses',
-  rate3d: '$33,500 + expenses',
-  rate2d: '$23,500 + expenses',
-  rateHolidayWeek: '$69,000 + expenses', // Sep 2–8, 2027 only (season calendar).
-  weeklyShort: '$65,000',
-  weeklyRate: '$65,000 per 7 days / 6 nights, plus expenses',
+  boardingTime: 'time to be confirmed',
+  disembarkTime: 'time to be confirmed',
+  relocationNote: 'Sarasota based with relocation options for multiple gulf coast pick ups.',
+  rate8d: '$69,990 + expenses',
+  rate7d: '$64,999',
+  rate6d: '$61,699',
+  rate5d: '$54,199',
+  rate4d: '$43,299',
+  rate3d: '$32,499',
+  rate2d: '$21,699',
+  rateHolidayWeek: '$69,000 + expenses',
+  weeklyShort: '$64,999',
+  weeklyRate: '$64,999 per 7 days / 6 nights',
+  pricingNote:
+    'The charter price covers the yacht and its staff, plus a $200 cleaning fee and an APA (advance provisioning allowance) of up to 30% of the charter price, paid before the trip. Fuel, dockage, provisions and anything ashore come out of the APA based on actual spend, and the remainder is refunded after the trip. A 30% deposit holds the dates.',
   footerDisclaimer:
-    'Rates and itineraries subject to availability, contract, conditions and captain approval. Fuel, provisions and agreed expenses additional unless stated otherwise.',
+    'Rates and itineraries subject to availability, contract, conditions and captain approval. The charter price covers the yacht and its staff, plus a $200 cleaning fee and an APA of up to 30% of the charter price. A 30% deposit holds the dates.',
   expenseNote:
-    'Fuel, food and beverages, outside dockage, requested ground transportation, tickets, restaurant charges, special provisioning, repositioning/delivery where applicable, gratuity and any applicable governmental charges are additional unless a proposal specifically states otherwise. Chef service means chef labor; it does not mean that food is included.',
+    'The charter price covers the yacht and its staff, plus a $200 cleaning fee and an APA (advance provisioning allowance) of up to 30% of the charter price, paid before the trip. Fuel, dockage, provisions and anything ashore come out of the APA based on actual spend, and the remainder is refunded after the trip. A 30% deposit holds the dates.',
   exumasWindow: 'June 13 – July 27, 2027',
   newEnglandWindow: 'August 4 – September 8, 2027',
-  lastUpdated: '2026-12-27',
-
-  // Hero film for the overview page. Export the film as MP4 (H.264, 1920x1080,
-  // muted, < 15 MB), place it in public/videos/ and set the path here, e.g.
-  // '/videos/superstar-broker-film.mp4'. While empty, the hero photo is shown.
+  lastUpdated: '2026-12-30',
   heroFilmUrl: '',
-
-  // Google Tag Manager container ID (e.g. 'GTM-ABC1234'). While empty, no
-  // analytics script loads; events still queue in window.dataLayer.
   gtmId: '',
 }
 

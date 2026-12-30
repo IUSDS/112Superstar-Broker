@@ -19,10 +19,10 @@ const price = (rate) => rate.replace(' + expenses', '')
 export const PAGE_SEO = {
   home: {
     title: "M/Y Superstar | 112' Westport Yacht Charter, Sarasota FL",
-    description: `Charter M/Y Superstar, a 112-foot Westport from Sarasota, FL: 8 guests, 4 en-suite staterooms, full crew. Weekly from ${weeklyShort} + expenses. Call ${phone}.`,
+    description: `Charter M/Y Superstar, a 112-foot Westport from Sarasota, FL: 8 guests, 4 en-suite staterooms, full crew. Weekly from ${weeklyShort}. Call ${phone}.`,
     share: {
       title: "M/Y Superstar — 112' Westport Yacht Charter on Florida’s Gulf Coast",
-      description: `Eight guests, four en-suite staterooms and a four-person crew. Weekly Gulf Coast charters from ${weeklyShort} plus expenses, departing Sarasota. Call ${phone}.`,
+      description: `Eight guests, four en-suite staterooms and a four-person crew. Weekly Gulf Coast charters from ${weeklyShort}, departing Sarasota. Call ${phone}.`,
       card: {
         image: 'superstar-official-39',
         focus: 'center 58%',
@@ -85,10 +85,10 @@ export const PAGE_SEO = {
   },
   rates: {
     title: 'Yacht Charter Rates, 2 to 8 Days | M/Y Superstar',
-    description: `M/Y Superstar charter rates: ${price(rate2d)} for 2 days to ${price(rate7d)} for 7 days, plus expenses, yacht and crew included. Summer 2027 Exumas & New England weeks.`,
+    description: `M/Y Superstar charter rates: ${price(rate2d)} for 2 days to ${price(rate7d)} for 7 days, yacht and staff included. Summer 2027 Exumas and New England weeks.`,
     share: {
       title: 'M/Y Superstar Charter Rates — Two to Eight Days',
-      description: `Whole-charter pricing from ${price(rate2d)} (2 days) to ${price(rate7d)} (7 days) plus expenses, yacht and full crew included. Summer 2027 Exumas and New England weeks.`,
+      description: `Whole-charter pricing from ${price(rate2d)} (2 days) to ${price(rate7d)} (7 days), yacht and staff included. Summer 2027 Exumas and New England weeks.`,
       card: {
         image: 'superstar-img-3109',
         focus: 'center 55%',
@@ -101,7 +101,7 @@ export const PAGE_SEO = {
   terms: {
     title: 'Charter Terms & Yacht Fees | M/Y Superstar',
     description:
-      'M/Y Superstar charter terms: yacht fees for 2 to 8 days, what expenses are additional, availability and captain approval. Final terms are set by contract.',
+      'M/Y Superstar charter terms: yacht fees for 2 to 8 days, cleaning fee, APA, deposit, availability and captain approval. Final terms are set by contract.',
   },
   accessibility: {
     title: 'Accessibility Statement | M/Y Superstar',

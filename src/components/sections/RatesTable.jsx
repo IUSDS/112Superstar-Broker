@@ -41,8 +41,8 @@ export function RatesTermsSection() {
         </table>
       </div>
       <p>
-        Applicable taxes and expenses are additional. The eight-day yacht fee is proposed and subject to confirmation in
-        the charter proposal.
+        <span>{SITE_CONFIG.pricingNote}</span> The eight-day yacht fee is proposed and subject to confirmation in the
+        charter proposal.
       </p>
     </section>
   )
