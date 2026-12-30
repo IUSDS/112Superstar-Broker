@@ -1,12 +1,13 @@
 import { Arrow } from '../../components/ui/Arrow.jsx'
-import { CallLink, TEL_HREF } from '../../components/ui/CallLink.jsx'
+import { TEL_HREF } from '../../components/ui/CallLink.jsx'
 import { SITE_CONFIG } from '../../config/site.js'
+import { InquiryForm } from './InquiryForm.jsx'
 import { useContactSection } from './context.js'
 
 /**
  * "Request current availability" section (#broker-inquiry) on the overview and
- * rates pages. The handover's inquiry form is replaced by a "Contact us now"
- * panel with the charter line: the site has no backend, so inquiries are by phone.
+ * rates pages. The inquiry form posts to /api/lead; the charter line and email
+ * stay visible next to it so a visitor can still call or write.
  */
 export function ContactSection() {
   const { setSection } = useContactSection()
@@ -36,22 +37,7 @@ export function ContactSection() {
           <span>{SITE_CONFIG.responseNote}</span>
         </p>
       </div>
-      <div className="broker-form self-start">
-        <h3>Contact us now</h3>
-        <a
-          className="block text-[clamp(40px,4.4vw,62px)] leading-[1.05] tracking-[-0.045em] text-navy"
-          href={TEL_HREF}
-          data-cta="contact-number"
-        >
-          {SITE_CONFIG.phoneDisplay}
-        </a>
-        <p className="form-note">
-          {SITE_CONFIG.contactName}, charter contact · {SITE_CONFIG.homeBase}
-        </p>
-        <div className="form-actions">
-          <CallLink label="Call now" cta="contact-section" />
-        </div>
-      </div>
+      <InquiryForm />
     </section>
   )
 }

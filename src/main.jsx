@@ -4,6 +4,7 @@ import './styles/app.css'
 import { App } from './App.jsx'
 import { SITE_CONFIG } from './config/site.js'
 import { initAnalytics } from './lib/analytics.js'
+import { captureAttribution } from './lib/attribution.js'
 import { toLocation } from './router/location.js'
 import { matchRoute, preloadRoute } from './routes.js'
 
@@ -30,6 +31,7 @@ async function start() {
   }
 
   window.__ssHydrated = true
+  captureAttribution()
   initAnalytics(SITE_CONFIG.gtmId)
 }
 

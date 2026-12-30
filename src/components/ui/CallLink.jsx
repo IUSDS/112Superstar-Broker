@@ -22,10 +22,10 @@ function PhoneIcon() {
 }
 
 /**
- * Every inquiry call-to-action on the site: it dials the charter line (there are
- * no forms — the site has no backend). The phone icon takes the arrow's slot so
- * visitors know the button places a call; the number is always in the accessible
- * name and hover tooltip. `cta` names the button in the click_call analytics event.
+ * Call-to-action that dials the charter line. The phone icon takes the arrow's
+ * slot so visitors know the button places a call; the number is always in the
+ * accessible name and hover tooltip. `cta` names the button in the click_call
+ * and click_to_call analytics events.
  */
 export function CallLink({ label, className = 'button', cta, icon = true }) {
   const showsNumber = label.includes(SITE_CONFIG.phoneDisplay)

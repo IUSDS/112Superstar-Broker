@@ -104,4 +104,43 @@
   body[data-page='legal'] .brand small {
     display: none;
   }
+
+  .broker-form .optional {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .broker-form .field-error,
+  .broker-form .form-error {
+    color: #9b2c2c;
+    font-size: 13px;
+    margin: 0;
+  }
+  .broker-form .form-error {
+    margin-top: 14px;
+  }
+  .broker-form .form-error a,
+  .broker-form .form-note a,
+  .broker-form .form-thanks a {
+    text-decoration: underline;
+  }
+  .broker-form .form-thanks {
+    color: var(--ink);
+    font-size: 16px;
+    margin: 0;
+  }
+  .broker-form .button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+  }
+  .broker-form .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .broker-form {
+    position: relative;
+  }
 }

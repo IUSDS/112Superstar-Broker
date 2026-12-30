@@ -5,7 +5,7 @@ import { PageShell } from './components/shell/PageShell.jsx'
 import { ChromeContext } from './components/ui/chrome.js'
 import { ContactProvider } from './features/contact/ContactProvider.jsx'
 import { StickyCallCta } from './features/contact/StickyCallCta.jsx'
-import { pushEvent, swapCallRailNumbers, trackPageView } from './lib/analytics.js'
+import { pushEvent, swapCallRailNumbers, trackMeta, trackPageView } from './lib/analytics.js'
 import { useLocation } from './router/context.js'
 import { Router, ScrollToLocation } from './router/Router.jsx'
 import { matchRoute, PAGES } from './routes.js'
@@ -31,7 +31,11 @@ function Site() {
     applyHead(buildHead(route), { isNavigation: !firstRender.current })
     // gtag('config') already sent page_view for the first load.
     if (firstRender.current) firstRender.current = false
-    else trackPageView()
+    else {
+      trackPageView()
+      // Base pixel already sent PageView on first load.
+      trackMeta('PageView')
+    }
     pushEvent('view_broker_resource', { asset_name: document.title })
     // Header/footer numbers remount with the route; page body may still be loading.
     const frame = requestAnimationFrame(() => swapCallRailNumbers())

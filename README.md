@@ -35,7 +35,7 @@ src/
   routes.js               Route table + code-split page loading
   pages/                  One component per page
   components/             layout/ (Header, Footer) · sections/ · media/Picture · ui/ (CallLink…) · shell/
-  features/contact/       "Contact us now" section + mobile sticky call button
+  features/contact/       Inquiry form + mobile sticky call button
   data/                   Gallery photos, image catalog (image-manifest.json is generated)
   router/                 Small History-API router (clean URLs, scroll restore, prefetch on hover)
   seo/                    pages.js (titles, descriptions, share copy) · head.js · og-manifest.json
@@ -48,15 +48,20 @@ scripts/
 public/                   images/ (photos) · og/ (share images) · favicon + app icons + site.webmanifest
 ```
 
-## Inquiries: calls, not forms
+## Inquiries: form, call and email
 
-The site has no backend, so there are **no forms**. Every inquiry call-to-action (header,
-hero, offer cards, rates, "Register interest", closing banners, mobile sticky button) is a
-`<CallLink>` (`src/components/ui/CallLink.jsx`) that dials `SITE_CONFIG.phoneTel`, and the
-overview and rates pages end with a **"Contact us now"** panel showing the number. Change
-the number once in `src/config/site.js` (`phoneDisplay` / `phoneTel`), then run
-`npm run og` (the share images show it). Each call click pushes a `click_call` event to
-`dataLayer` with the CTA's name (`cta`), ready for GTM/GA4 conversion tracking.
+The overview and rates pages end with an inquiry form (`#broker-inquiry`) that posts to
+the Vercel function `api/lead.js`. Header, hero, offer cards, rates, closing banners and
+the mobile sticky button remain `<CallLink>`s (`src/components/ui/CallLink.jsx`) that dial
+`SITE_CONFIG.phoneTel`. Change the number once in `src/config/site.js` (`phoneDisplay` /
+`phoneTel`), then run `npm run og` (the share images show it). Each call click fires
+`click_call` (kept for continuity) and `click_to_call`. Mailto clicks fire `email_click`.
+A successful form send fires `generate_lead`.
+
+`/api/lead` sends with Resend when `RESEND_API_KEY` and `LEAD_FROM_EMAIL` are set in
+Vercel (Production and Preview). Until those exist, the API returns a friendly
+"Please call 941-202-5093." message and does **not** report success, so `generate_lead`
+does not fire. Recipient defaults to `LEAD_TO_EMAIL` or `brian@kokomoyachts.com`.
 
 ## SEO & social sharing
 
@@ -71,8 +76,9 @@ the number once in `src/config/site.js` (`phoneDisplay` / `phoneTel`), then run
 - **Favicon:** yacht mark (`scripts/brand/favicon.svg`) → `favicon.svg`, `favicon.ico`,
   Apple touch icon, Android/PWA icons (incl. maskable) and `site.webmanifest`.
 - **Build checks** (`npm run build` fails on errors): every `<img>` has alt text in the
-  brand format, no forms or links to the old inquiry form remain, every page has a share
-  image; over-long titles/descriptions are reported as warnings.
+  brand format, the inquiry form is present on the overview and rates pages, no page
+  links to the unpublished specification-sheet PDF, every page has a share image;
+  over-long titles/descriptions are reported as warnings.
 - After launch, re-scrape share previews with the
   [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and the
   [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), and submit
@@ -104,18 +110,20 @@ Preflight reset is intentionally not loaded, because the design ships its own re
 
 ## Deployment
 
-Upload `dist/` to any static host. Pages are flat files (`dist/yacht.html` → `/yacht`),
-which Netlify, Cloudflare Pages and GitHub Pages serve at clean URLs automatically. On
-Vercel set `"cleanUrls": true`; on nginx use `try_files $uri $uri.html =404;` and
-`error_page 404 /404.html;`. Serve `dist/assets/*`, `dist/images/*` and `dist/og/*` with
-long-lived cache headers (all are content-hashed or immutable).
+The static site is `dist/`. Pages are flat files (`dist/yacht.html` → `/yacht`), which
+Netlify, Cloudflare Pages and GitHub Pages serve at clean URLs automatically. On Vercel
+set `"cleanUrls": true`; the inquiry API lives in `api/lead.js` and is served at
+`/api/lead`. On nginx use `try_files $uri $uri.html =404;` and `error_page 404 /404.html;`.
+Serve `dist/assets/*`, `dist/images/*` and `dist/og/*` with long-lived cache headers
+(all are content-hashed or immutable).
 
 ## Before launch
 
 - **`SEO.siteUrl`** in `src/config/site.js` must be the live domain: canonical URLs, the
   sitemap and the share-image URLs that social platforms fetch are built from it. Set
   `SEO.indexable` to `false` on staging deployments.
-- `gtmId`: Google Tag Manager container. Events (incl. `click_call`) already queue in `dataLayer`.
+- `gtmId`: leave empty. Tracking uses gtag (GA4 + Google Ads) and the Meta pixel in `index.html`, not GTM.
+- Vercel env: `RESEND_API_KEY` and `LEAD_FROM_EMAIL` (and optionally `LEAD_TO_EMAIL`) before the form can deliver.
 - `heroFilmUrl`: the overview hero film (MP4 in `public/videos/`).
 - Approved legal copy for the Terms, Privacy, Accessibility and Cookie pages (the
   placeholder Privacy/Accessibility copy still mentions inquiry forms).
